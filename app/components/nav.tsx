@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { UserType } from "@/app/page";
 
-
 export const Nav = () => {
     const router = useRouter();
     const { data: session, status } = useSession();
