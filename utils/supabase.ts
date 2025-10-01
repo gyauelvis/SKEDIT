@@ -1,38 +1,14 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = 'https://emecqdmhakpnzsqphbdj.supabase.co';
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-if (!supabaseKey) {
-  throw new Error('Missing Supabase anon key');
+if (!supabaseUrl) {
+  throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL environment variable')
 }
 
-export const supabase = createClient(supabaseUrl, supabaseKey);
-
-// Example query function
-export async function createTimetableEntry(userId: string, filePath: string) {
-  const { data, error } = await supabase
-    .from('timetables')
-    .insert({
-      user_id: userId,
-      file_path: filePath,
-      status: 'pending'
-    })
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
+if (!supabaseAnonKey) {
+  throw new Error('Missing NEXT_PUBLIC_SUPABASE_ANON_KEY environment variable')
 }
 
-// Example query function
-export async function getTimetables(userId: string) {
-  const { data, error } = await supabase
-    .from('timetables')
-    .select('*')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false });
-
-  if (error) throw error;
-  return data;
-}
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
