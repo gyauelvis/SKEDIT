@@ -38,3 +38,5 @@ next-env.d.ts
 # uploads
 /uploads
 /tmp
+env.local
+env.local
